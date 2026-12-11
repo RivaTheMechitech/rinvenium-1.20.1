@@ -18,6 +18,9 @@
 		"main": [
 			"riva.rinvenium.Rinvenium"
 		],
+		"client": [
+			"riva.rinvenium.RinveniumClient"
+		],
 		"fabric-datagen": [
 			"riva.rinvenium.RinveniumDataGenerator"
 		]

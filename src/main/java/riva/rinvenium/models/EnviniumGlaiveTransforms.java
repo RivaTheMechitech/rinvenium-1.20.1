@@ -1,0 +1,48 @@
+package riva.rinvenium.models;
+
+import net.minecraft.client.render.model.json.ModelTransformationMode;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.RotationAxis;
+
+public class EnviniumGlaiveTransforms {
+    public static void transform(String texture, MatrixStack matrices, ModelTransformationMode mode) {
+        matrices.translate(0.5, 0.5, 0.5);
+        if (mode.equals(ModelTransformationMode.FIRST_PERSON_LEFT_HAND)) {
+            firstPersonLeftHandTransform(texture, matrices);
+        } else if (mode.equals(ModelTransformationMode.FIRST_PERSON_RIGHT_HAND)) {
+            firstPersonRightHandTransform(texture, matrices);
+        } else if (mode.equals(ModelTransformationMode.THIRD_PERSON_LEFT_HAND)) {
+            thirdPersonLeftHandTransform(texture, matrices);
+        } else if (mode.equals(ModelTransformationMode.THIRD_PERSON_RIGHT_HAND)) {
+            thirdPersonRightHandTransform(texture, matrices);
+        }
+    }
+
+    private static void firstPersonLeftHandTransform(String texture, MatrixStack matrices) {
+        matrices.translate(-1.13 / 16.0, 3.65 / 16.0, -0.88 / 16.0);
+        matrices.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(90));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(20));
+        matrices.scale(1.18f, 1.18f, 0.66f);
+    }
+
+    private static void firstPersonRightHandTransform(String texture, MatrixStack matrices) {
+        matrices.translate(1.13 / 16, 3.2 / 16, 1.13 / 16);
+        matrices.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(90));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(25));
+        matrices.scale(1.18f, 1.18f, 0.66f);
+    }
+
+    private static void thirdPersonLeftHandTransform(String texture, MatrixStack matrices) {
+        matrices.translate(0, 5.55 / 16.0, 3.1 / 16.0);
+        matrices.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(90));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(35));
+        matrices.scale(2.1f, 2.1f, 1f);
+    }
+
+    private static void thirdPersonRightHandTransform(String texture, MatrixStack matrices) {
+        matrices.translate(0, 9.25 / 16, 0);
+        matrices.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(90));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(55));
+        matrices.scale(2.54f, 2.54f, 1f);
+    }
+}

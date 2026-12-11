@@ -1,7 +1,6 @@
 package riva.rinvenium;
 
 import net.fabricmc.api.ModInitializer;
-
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;

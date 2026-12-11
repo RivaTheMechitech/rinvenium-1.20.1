@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "rinvenium:item/glaive_gui_default"
-  }
+  "parent": "minecraft:builtin/entity"
 }

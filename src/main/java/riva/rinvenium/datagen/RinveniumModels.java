@@ -5,7 +5,8 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.*;
 import net.minecraft.util.Identifier;
 import riva.rinvenium.Rinvenium;
-import riva.rinvenium.items.RinveniumItems;
+
+import java.util.Optional;
 
 public class RinveniumModels extends FabricModelProvider {
     public RinveniumModels(FabricDataOutput output) {
@@ -19,6 +20,11 @@ public class RinveniumModels extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        Models.GENERATED.upload(ModelIds.getItemModelId(RinveniumItems.ENVINIUM_GLAIVE), TextureMap.layer0(Identifier.of(Rinvenium.MOD_ID, "item/glaive_gui_default")), itemModelGenerator.writer);
+        Identifier minecraft = Identifier.of("minecraft", "builtin/entity");
+        assert minecraft != null;
+        new Model(Optional.of(minecraft), Optional.empty()).upload(Rinvenium.id("item/envinium_glaive"), new TextureMap(), itemModelGenerator.writer);
+
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_gui"), TextureMap.layer0(Identifier.of(Rinvenium.MOD_ID, "item/envinium_glaive_default_gui")), itemModelGenerator.writer);
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_default_handheld")), itemModelGenerator.writer);
     }
 }
