@@ -1,5 +1,7 @@
-// 1.20.1	2026-12-14T10:41:24.9774131	Rinvenium/Model Definitions
+// 1.20.1	2026-12-14T12:29:36.087446	Rinvenium/Model Definitions
 fd38f988919aa13dbdb36cd50df3b2ad4b119304 assets\rinvenium\models\item\envinium_glaive_default_handheld.json
+6df65c413ca0f799e7c6144bb8b0c1b163f2fdfe assets\rinvenium\models\item\envinium_glaive_terminum_handheld.json
+c1fe3b5496d5212f3897eb3053db7ef01d65b29f assets\rinvenium\models\item\envinium_glaive_terminum_gui.json
 1e09961af6e70fdb3b8124fc99da960887d86324 assets\rinvenium\models\item\envinium_glaive_default_gui.json
 33e150fb3a3c665de26cad055bedd98c342d2d1c assets\rinvenium\models\item\envinium_glaive_aeternum_handheld.json
 e0f7b66a84e6588f01abbbce75b1803ffe5d46e2 assets\rinvenium\models\item\envinium_glaive.json

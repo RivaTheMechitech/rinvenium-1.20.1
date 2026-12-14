@@ -12,7 +12,7 @@ import net.minecraft.util.math.BlockPos;
 import riva.rinvenium.items.skins.SkinHandler;
 
 public class EnviniumGlaiveItem extends SwordItem {
-    public static final SkinHandler handler = new SkinHandler("default", "aeternum");
+    public static final SkinHandler handler = new SkinHandler("default", "aeternum", "terminum");
     public EnviniumGlaiveItem(ToolMaterial toolMaterial, int attackDamage, float attackSpeed, Settings settings) {
         super(toolMaterial, attackDamage, attackSpeed, settings);
     }

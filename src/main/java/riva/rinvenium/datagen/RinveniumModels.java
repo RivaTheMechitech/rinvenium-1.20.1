@@ -29,5 +29,8 @@ public class RinveniumModels extends FabricModelProvider {
 
         Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_gui")), itemModelGenerator.writer);
         Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_handheld")), itemModelGenerator.writer);
+
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_terminum_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_terminum_gui")), itemModelGenerator.writer);
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_terminum_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_terminum_handheld")), itemModelGenerator.writer);
     }
 }
