@@ -24,7 +24,10 @@ public class RinveniumModels extends FabricModelProvider {
         assert minecraft != null;
         new Model(Optional.of(minecraft), Optional.empty()).upload(Rinvenium.id("item/envinium_glaive"), new TextureMap(), itemModelGenerator.writer);
 
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_gui"), TextureMap.layer0(Identifier.of(Rinvenium.MOD_ID, "item/envinium_glaive_default_gui")), itemModelGenerator.writer);
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_default_gui")), itemModelGenerator.writer);
         Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_default_handheld")), itemModelGenerator.writer);
+
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_gui")), itemModelGenerator.writer);
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_handheld")), itemModelGenerator.writer);
     }
 }

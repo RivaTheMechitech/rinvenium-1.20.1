@@ -7,6 +7,9 @@ public class RinveniumModelLoader {
     public static void loadModels() {
         ModelLoadingPlugin.register(pluginContext -> pluginContext.addModels(
                 Rinvenium.id("item/envinium_glaive_default_handheld"),
-                Rinvenium.id("item/envinium_glaive_default_gui")));
+                Rinvenium.id("item/envinium_glaive_default_gui"),
+                Rinvenium.id("item/envinium_glaive_aeternum_handheld"),
+                Rinvenium.id("item/envinium_glaive_aeternum_gui")
+        ));
     }
 }
