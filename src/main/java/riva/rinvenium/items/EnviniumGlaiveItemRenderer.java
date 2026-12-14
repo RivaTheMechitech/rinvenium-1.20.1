@@ -24,7 +24,7 @@ public class EnviniumGlaiveItemRenderer implements BuiltinItemRendererRegistry.D
 
         String displayMode = Arrays.stream(handheldTransforms).toList().contains(mode) ? "_handheld" : "_gui";
         String blocking = "";
-        String texture = "_default";
+        String texture = "_" + EnviniumGlaiveItem.handler.getCurrentSkinName(stack);
 
         Identifier modelId = Identifier.of(Rinvenium.MOD_ID, "item/envinium_glaive" + texture + displayMode + blocking);
 
