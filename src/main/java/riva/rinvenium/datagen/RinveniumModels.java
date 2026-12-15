@@ -24,13 +24,13 @@ public class RinveniumModels extends FabricModelProvider {
         assert minecraft != null;
         new Model(Optional.of(minecraft), Optional.empty()).upload(Rinvenium.id("item/envinium_glaive"), new TextureMap(), itemModelGenerator.writer);
 
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_default_gui")), itemModelGenerator.writer);
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_default_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_default_handheld")), itemModelGenerator.writer);
+        generateEnviniumGlaiveItemModels(itemModelGenerator, "default");
+        generateEnviniumGlaiveItemModels(itemModelGenerator, "aeternum");
+        generateEnviniumGlaiveItemModels(itemModelGenerator, "terminum");
+    }
 
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_gui")), itemModelGenerator.writer);
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_aeternum_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_aeternum_handheld")), itemModelGenerator.writer);
-
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_terminum_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_terminum_gui")), itemModelGenerator.writer);
-        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_terminum_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_terminum_handheld")), itemModelGenerator.writer);
+    private void generateEnviniumGlaiveItemModels(ItemModelGenerator itemModelGenerator, String skin) {
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_" + skin + "_gui"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_" + skin  +"_gui")), itemModelGenerator.writer);
+        Models.GENERATED.upload(Rinvenium.id("item/envinium_glaive_" + skin + "_handheld"), TextureMap.layer0(Rinvenium.id("item/envinium_glaive_" + skin + "_handheld")), itemModelGenerator.writer);
     }
 }
