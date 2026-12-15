@@ -5,13 +5,15 @@ import riva.rinvenium.Rinvenium;
 
 public class RinveniumModelLoader {
     public static void loadModels() {
+        loadEnviniumGlaiveModels("default");
+        loadEnviniumGlaiveModels("aeternum");
+        loadEnviniumGlaiveModels("terminum");
+    }
+
+    private static void loadEnviniumGlaiveModels(String skin) {
         ModelLoadingPlugin.register(pluginContext -> pluginContext.addModels(
-                Rinvenium.id("item/envinium_glaive_default_handheld"),
-                Rinvenium.id("item/envinium_glaive_default_gui"),
-                Rinvenium.id("item/envinium_glaive_aeternum_handheld"),
-                Rinvenium.id("item/envinium_glaive_aeternum_gui"),
-                Rinvenium.id("item/envinium_glaive_terminum_handheld"),
-                Rinvenium.id("item/envinium_glaive_terminum_gui")
+                Rinvenium.id("item/envinium_glaive_" + skin + "_handheld"),
+                Rinvenium.id("item/envinium_glaive_" + skin + "_gui")
         ));
     }
 }
