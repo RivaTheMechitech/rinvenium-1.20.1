@@ -5,6 +5,10 @@
 	"mixins": [
 		"ExampleMixin"
 	],
+	"client": [
+		"HeldItemFeatureRendererMixin",
+		"HeldItemRendererMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

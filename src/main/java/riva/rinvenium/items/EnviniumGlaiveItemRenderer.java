@@ -7,6 +7,7 @@ import net.minecraft.client.render.item.ItemRenderer;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import riva.rinvenium.Rinvenium;
@@ -23,15 +24,18 @@ public class EnviniumGlaiveItemRenderer implements BuiltinItemRendererRegistry.D
         ItemRenderer itemRenderer = client.getItemRenderer();
 
         String displayMode = Arrays.stream(handheldTransforms).toList().contains(mode) ? "_handheld" : "_gui";
-        String blocking = "";
+
         String texture = "_" + EnviniumGlaiveItem.handler.getCurrentSkinName(stack);
 
-        Identifier modelId = Identifier.of(Rinvenium.MOD_ID, "item/envinium_glaive" + texture + displayMode + blocking);
+        Identifier modelId = Identifier.of(Rinvenium.MOD_ID, "item/envinium_glaive" + texture + displayMode);
 
         BakedModel enviniumGlaiveModel = client.getBakedModelManager().getModel(modelId);
 
+        LivingEntity holder = GlaiveRenderContext.getHolder();
+        boolean isBlocking = holder != null && holder.isUsingItem() && holder.getActiveItem() == stack;
+
         matrices.push();
-        EnviniumGlaiveTransforms.transform(texture, matrices, mode);
+        EnviniumGlaiveTransforms.transform(texture, matrices, mode, isBlocking);
         itemRenderer.renderItem(stack, ModelTransformationMode.NONE, false, matrices, vertexConsumers, light, overlay, enviniumGlaiveModel);
         matrices.pop();
     }
