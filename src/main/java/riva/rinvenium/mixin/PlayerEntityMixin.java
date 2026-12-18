@@ -27,6 +27,11 @@ public class PlayerEntityMixin {
 
         if (!isBlocking) return amount;
 
+        if (!holder.getWorld().isClient) {
+            holder.getActiveItem().getOrCreateNbt().putBoolean("Parried", true);
+            holder.stopUsingItem();
+        }
+
         if (amount > holder.getMaxHealth() / 2) {
             rinvenium$heavyParried = true;
             return 0;
