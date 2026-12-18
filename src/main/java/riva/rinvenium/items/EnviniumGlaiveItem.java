@@ -47,7 +47,7 @@ public class EnviniumGlaiveItem extends SwordItem {
 
     @Override
     public UseAction getUseAction(ItemStack stack) {
-        return UseAction.BLOCK;
+        return UseAction.NONE;
     }
 
     @Override
